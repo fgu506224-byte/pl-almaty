@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>3D-игрушки · Алматы</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Игрушки, напечатанные на 3D-принтере, в Алматы. Самовывоз, почтой платно, индивидуальные заказы. Заказ через WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Caveat:wght@600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ead8;--paper:#fffcf3;--ink:#2b2118;--muted:#6d5f50;--red:#d9442b;--tag:#ffd65c;--tagtext:#2b2118;--btntext:#fffcf3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f1a15;--paper:#2a231c;--ink:#f1e7d4;--muted:#b3a58f;--red:#ff7a5c;--tag:#e8b93a;--tagtext:#231c14;--btntext:#1f1a15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PT Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 8px}
+.logo{font-family:Caveat,"Comic Sans MS",cursive;font-size:22px;color:var(--red);margin:0}
+h1{font-family:Bitter,Georgia,serif;font-weight:800;font-size:clamp(32px,7vw,54px);line-height:1.1;margin:4px 0 14px;max-width:640px}
+.lead{max-width:560px;color:var(--muted);margin:0}
+.how{margin:26px 0 8px;padding:16px 18px;border:2px dashed var(--ink);border-radius:4px;background:var(--paper);max-width:640px}
+.how b{font-family:Bitter,Georgia,serif}.how p{margin:0 0 6px}.how p:last-child{margin:0}
+h2{font-family:Bitter,Georgia,serif;font-size:26px;margin:36px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px 22px;margin:20px 0 10px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;position:relative}
+@media(min-width:640px){.card:nth-child(odd){transform:rotate(-.5deg)}.card:nth-child(even){transform:rotate(.6deg)}}
+.card.hl{outline:4px solid var(--red);outline-offset:3px}
+.card img,.ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+.ph{display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-size:26px;color:var(--muted);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(120,100,70,.12) 10px 11px)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-family:Bitter,Georgia,serif;font-size:19px;line-height:1.25}
+.body p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.price{position:absolute;top:-12px;right:-8px;background:var(--tag);color:var(--tagtext);border:2px solid var(--ink);padding:0 12px;font-family:Caveat,cursive;font-weight:700;font-size:26px;transform:rotate(3deg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-block;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--btntext);text-decoration:none;font:inherit;font-weight:700;padding:9px 14px;border-radius:3px;line-height:1.2}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
+.sharebox{display:none;width:100%;font-size:14px}.sharebox.on{display:block}
+.sharebox input{width:100%;font:inherit;padding:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px}
+.sharebox a{color:inherit;display:inline-block;margin:6px 10px 0 0}
+.empty{padding:30px 0;color:var(--muted);font-family:Caveat,cursive;font-size:26px}
+.custom{margin:44px 0 10px;padding:22px;background:var(--tag);color:var(--tagtext);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:3px}
+.custom h2{margin:0 0 6px;color:var(--tagtext)}.custom p{margin:0 0 14px;max-width:560px}
+.custom .btn{background:var(--tagtext);color:var(--tag)}
+footer{padding:34px 0 46px;color:var(--muted);font-size:15px}footer a{color:inherit}
+footer button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+.admin{background:var(--paper);border:2px solid var(--red);border-radius:3px;padding:16px;margin:18px 0;max-width:520px}
+.admin h2{margin:0 0 10px;font-size:20px}
+.admin input,.admin textarea{width:100%;font:inherit;padding:9px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;margin-bottom:8px}
+.msg{font-size:14px;color:var(--muted);margin-top:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="logo">сделано на 3D-принтере</p>
+  <h1>Игрушки из пластика, которые можно подержать в руках</h1>
+  <p class="lead">Небольшая мастерская в Алматы. Выбирайте готовые игрушки или закажите свою — любой формы и цвета.</p>
+  <div class="how">
+    <p><b>Как купить.</b> Нажмите «Купить» у игрушки — откроется WhatsApp, договоримся о времени.</p>
+    <p><b>Самовывоз</b> в Алматы. Доставки по городу нет.</p>
+    <p><b>Почтой</b> тоже можно отправить, но это платно — стоимость уточняйте в WhatsApp.</p>
+  </div>
+</header>
+
+<div id="adminLogin" class="admin hidden">
+  <h2>Вход для администратора</h2>
+  <input id="code" type="password" inputmode="numeric" placeholder="Код" autocomplete="off">
+  <div class="row"><button class="btn red" id="loginBtn">Войти</button><button class="btn ghost" id="cancelLogin">Отмена</button></div>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div id="adminPanel" class="admin hidden">
+  <h2>Добавить игрушку</h2>
+  <input id="aName" placeholder="Название">
+  <input id="aPrice" type="number" inputmode="numeric" placeholder="Цена, ₸">
+  <textarea id="aDesc" rows="2" placeholder="Описание: размер, материал, цвет"></textarea>
+  <input id="aFile" type="file" accept="image/*">
+  <div class="row"><button class="btn red" id="addBtn">Добавить</button><button class="btn ghost" id="logoutBtn">Выйти</button></div>
+  <div class="msg" id="aMsg"></div>
+  <hr style="border:0;border-top:2px dashed var(--ink);margin:14px 0">
+  <b>Чтобы игрушки увидели все:</b>
+  <p class="msg" style="margin-top:4px">Нажмите кнопку ниже, скачается обновлённый файл <code>index.html</code> со всеми игрушками. Загрузите его на GitHub с заменой старого. Через минуту игрушки увидят все.</p>
+  <div class="row"><button class="btn" id="dlBtn">Скачать обновлённый сайт</button></div>
+</div>
+
+<main>
+  <h2>Что есть сейчас</h2>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty">Загружаю…</div>
+  <div class="custom">
+    <h2>Хотите что-то своё?</h2>
+    <p>Беру индивидуальные заказы: персонаж, брелок, подарок, запасная деталь. Напишите, что нужно, — прикину цену и сроки.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/77089703265?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D1%83%20%D0%BF%D0%BE%20%D1%81%D0%B2%D0%BE%D0%B5%D0%BC%D1%83%20%D0%B7%D0%B0%D0%BC%D1%8B%D1%81%D0%BB%D1%83.">Написать в WhatsApp</a>
+  </div>
+</main>
+
+<footer>
+  <div>WhatsApp: <a href="https://wa.me/77089703265" target="_blank" rel="noopener">8 708 970 32 65</a></div>
+  <div>Алматы · самовывоз · почтой платно</div>
+  <div style="margin-top:10px"><button id="adminLink">Админ</button></div>
+</footer>
+</div>
+
+<script id="data" type="application/json">[]</script>
+<script>
+const ADMIN_CODE = "87089703265", WA = "77089703265", DRAFT = "toys-draft-v1";
+let published = [], items = [], isAdmin = false, loaded = false;
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("ru-RU") + " ₸";
+const waLink = name => "https://wa.me/" + WA + "?text=" + encodeURIComponent("Здравствуйте! Хочу купить: " + name + ". Самовывоз в Алматы.");
+const pageUrl = () => location.href.split("#")[0];
+
+function readDraft(){ try { const d = JSON.parse(localStorage.getItem(DRAFT)); return Array.isArray(d) ? d : null; } catch(e){ return null; } }
+function saveDraft(){ try { localStorage.setItem(DRAFT, JSON.stringify(items)); } catch(e){ $("aMsg").textContent = "Память браузера заполнена. Скачайте обновлённый сайт и очистите данные браузера."; } }
+
+function render(){
+  const g = $("grid"); g.textContent = "";
+  $("empty").classList.toggle("hidden", items.length > 0);
+  if (!items.length) $("empty").textContent = loaded ? "Пока пусто, скоро добавлю. Можно заказать своё — внизу." : "Загружаю…";
+  items.forEach(it => {
+    const c = document.createElement("div"); c.className = "card"; c.id = it.id;
+    if (it.img){ const im = document.createElement("img"); im.src = it.img; im.alt = it.name; im.loading = "lazy"; c.appendChild(im); }
+    else { const p = document.createElement("div"); p.className = "ph"; p.textContent = "фото скоро"; c.appendChild(p); }
+    const pr = document.createElement("div"); pr.className = "price"; pr.textContent = fmt(it.price); c.appendChild(pr);
+    const b = document.createElement("div"); b.className = "body";
+    const h = document.createElement("h3"); h.textContent = it.name;
+    const d = document.createElement("p"); d.textContent = it.desc || "";
+    const row = document.createElement("div"); row.className = "row";
+    const a = document.createElement("a"); a.className = "btn red"; a.textContent = "Купить"; a.href = waLink(it.name); a.target = "_blank"; a.rel = "noopener";
+    const sh = document.createElement("button"); sh.className = "btn ghost"; sh.textContent = "Поделиться";
+    const box = document.createElement("div"); box.className = "sharebox";
+    sh.onclick = async () => {
+      const url = pageUrl() + "#" + it.id, text = it.name + " — " + fmt(it.price);
+      try { if (navigator.share){ await navigator.share({title: it.name, text, url}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+      box.textContent = "";
+      const inp = document.createElement("input"); inp.readOnly = true; inp.value = url;
+      const wa = document.createElement("a"); wa.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url); wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "WhatsApp";
+      const tg = document.createElement("a"); tg.href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text); tg.target = "_blank"; tg.rel = "noopener"; tg.textContent = "Telegram";
+      box.append(inp, wa, tg); box.classList.add("on"); inp.focus(); inp.select();
+      try { await navigator.clipboard.writeText(url); } catch(e){}
+    };
+    row.append(a, sh);
+    if (isAdmin){
+      const del = document.createElement("button"); del.className = "btn ghost"; del.textContent = "Удалить";
+      del.onclick = () => {
+        if (del.dataset.sure !== "1"){ del.dataset.sure = "1"; del.textContent = "Точно?"; return; }
+        items = items.filter(x => x.id !== it.id); saveDraft(); render();
+      };
+      row.appendChild(del);
+    }
+    b.append(h, d, row, box); c.appendChild(b); g.appendChild(c);
+  });
+  focusHash();
+}
+
+function focusHash(){
+  const id = (location.hash || "").slice(1); if (!id) return;
+  const el = document.getElementById(id);
+  if (el && el.classList.contains("card")){
+    document.querySelectorAll(".card.hl").forEach(x => x.classList.remove("hl"));
+    el.classList.add("hl");
+    if (!el.dataset.seen){ el.dataset.seen = "1"; el.scrollIntoView({block:"center"}); }
+  }
+}
+window.addEventListener("hashchange", focusHash);
+
+function init(){
+  try { const j = JSON.parse($("data").textContent); if (Array.isArray(j)) published = j; } catch(e){}
+  items = published.slice(); loaded = true; render();
+}
+
+$("adminLink").onclick = () => { if (isAdmin) return; $("adminLogin").classList.remove("hidden"); $("code").focus(); };
+$("cancelLogin").onclick = () => $("adminLogin").classList.add("hidden");
+$("loginBtn").onclick = () => {
+  if ($("code").value.trim() === ADMIN_CODE){
+    isAdmin = true; $("code").value = ""; $("loginMsg").textContent = "";
+    const dr = readDraft(); items = dr || published.slice();
+    $("adminLogin").classList.add("hidden"); $("adminPanel").classList.remove("hidden"); render();
+  } else { $("loginMsg").textContent = "Неверный код"; }
+};
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("logoutBtn").onclick = () => { isAdmin = false; $("adminPanel").classList.add("hidden"); items = published.slice(); render(); };
+
+function shrink(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error("Не удалось прочитать фото"));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error("Это не картинка"));
+      im.onload = () => {
+        const k = Math.min(1, 900 / Math.max(im.width, im.height));
+        const cv = document.createElement("canvas"); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        res(cv.toDataURL("image/jpeg", .78));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+$("addBtn").onclick = async () => {
+  const name = $("aName").value.trim(), price = Number($("aPrice").value), desc = $("aDesc").value.trim(), file = $("aFile").files[0], msg = $("aMsg");
+  if (!name || !price){ msg.textContent = "Укажите название и цену"; return; }
+  $("addBtn").disabled = true; msg.textContent = "Сохраняю…";
+  try {
+    const img = file ? await shrink(file) : "";
+    items.unshift({id: "p" + Date.now().toString(36), name, price, desc, img, createdAt: Date.now()});
+    saveDraft(); render();
+    $("aName").value = ""; $("aPrice").value = ""; $("aDesc").value = ""; $("aFile").value = "";
+    msg.textContent = "Добавлено у вас. Чтобы увидели все — скачайте обновлённый сайт и загрузите его на GitHub.";
+  } catch(e){ msg.textContent = e.message || "Ошибка"; }
+  $("addBtn").disabled = false;
+};
+
+$("dlBtn").onclick = () => {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#data").textContent = JSON.stringify(items).replace(/</g, "\\u003c");
+  clone.querySelector("#grid").textContent = "";
+  clone.querySelector("#adminLogin").className = "admin hidden";
+  clone.querySelector("#adminPanel").className = "admin hidden";
+  const em = clone.querySelector("#empty"); em.className = "empty"; em.textContent = "Загружаю…";
+  clone.querySelector("#loginMsg").textContent = ""; clone.querySelector("#aMsg").textContent = "";
+  const html = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([html], {type: "text/html"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+init();
+</script>
+</body>
+</html>
